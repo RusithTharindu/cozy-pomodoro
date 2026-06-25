@@ -1,0 +1,44 @@
+{
+  "name": "cozy-pomodoro",
+  "version": "0.1.0",
+  "description": "A cozy pixel-art farm Pomodoro timer for Windows desktop.",
+  "main": "./out/main/index.js",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "dev": "electron-vite dev",
+    "build": "npm run typecheck && electron-vite build",
+    "typecheck": "tsc --noEmit",
+    "preview": "electron-vite preview",
+    "package:win": "npm run build && electron-builder --win"
+  },
+  "dependencies": {
+    "react": "19.2.7",
+    "react-dom": "19.2.7"
+  },
+  "devDependencies": {
+    "@types/node": "26.0.1",
+    "@types/react": "19.2.17",
+    "@types/react-dom": "19.2.3",
+    "@vitejs/plugin-react": "4.7.0",
+    "electron": "41.7.1",
+    "electron-builder": "26.15.3",
+    "electron-vite": "3.1.0",
+    "typescript": "6.0.3",
+    "vite": "6.4.3"
+  },
+  "build": {
+    "appId": "app.cozy-pomodoro.desktop",
+    "productName": "Cozy Pomodoro",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "out/**/*",
+      "package.json"
+    ],
+    "win": {
+      "target": "nsis"
+    }
+  }
+}

@@ -1,0 +1,158 @@
+:root {
+  color: #382816;
+  background: #f4d7a8;
+  font-family:
+    Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-width: 360px;
+  min-height: 100vh;
+  overflow: hidden;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+.app-shell {
+  display: grid;
+  grid-template-rows: minmax(300px, 1fr) auto;
+  min-height: 100vh;
+  background: linear-gradient(#f7cf8a 0%, #eaa867 100%);
+}
+
+.app-shell__controls {
+  display: grid;
+  grid-template-columns: auto minmax(280px, 1fr) auto auto;
+  gap: 16px;
+  align-items: center;
+  padding: 18px 22px;
+  background: #fff0d2;
+  border-top: 4px solid #9b6132;
+  box-shadow: 0 -10px 28px rgb(92 51 21 / 18%);
+}
+
+.mode-tabs {
+  display: inline-grid;
+  grid-template-columns: repeat(3, minmax(64px, 1fr));
+  gap: 4px;
+  padding: 4px;
+  background: #d58c53;
+  border: 2px solid #7a4829;
+  border-radius: 8px;
+}
+
+.mode-tabs__tab {
+  min-height: 38px;
+  padding: 0 10px;
+  color: #4a2f1b;
+  background: #ffd99a;
+  border: 0;
+  border-radius: 5px;
+}
+
+.mode-tabs__tab[aria-selected="true"] {
+  color: #fff8e8;
+  background: #6f8e42;
+}
+
+.timer-panel {
+  display: grid;
+  grid-template-columns: auto auto 1fr;
+  gap: 16px;
+  align-items: center;
+  min-width: 280px;
+}
+
+.timer-panel__status {
+  min-width: 86px;
+  margin: 0;
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+.timer-panel__time {
+  width: 156px;
+  font-variant-numeric: tabular-nums;
+  font-size: 3rem;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.timer-panel__controls {
+  display: flex;
+  gap: 8px;
+}
+
+.icon-button {
+  display: grid;
+  width: 44px;
+  height: 44px;
+  place-items: center;
+  color: #fff8e8;
+  background: #7d5633;
+  border: 2px solid #4d321e;
+  border-radius: 8px;
+  font-weight: 800;
+}
+
+.icon-button:hover {
+  background: #5f7f3d;
+}
+
+.session-stats {
+  display: grid;
+  gap: 2px;
+  min-width: 118px;
+  font-size: 0.78rem;
+  text-align: center;
+}
+
+.session-stats strong {
+  font-size: 1.4rem;
+  line-height: 1;
+}
+
+.settings-panel__toggle {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  max-width: 180px;
+  font-size: 0.86rem;
+}
+
+@media (max-width: 820px) {
+  body {
+    overflow: auto;
+  }
+
+  .app-shell {
+    grid-template-rows: 1fr auto;
+  }
+
+  .app-shell__controls {
+    grid-template-columns: 1fr;
+  }
+
+  .timer-panel {
+    grid-template-columns: 1fr;
+    justify-items: center;
+  }
+
+  .timer-panel__status {
+    text-align: center;
+  }
+}

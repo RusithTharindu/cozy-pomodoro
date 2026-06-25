@@ -1,0 +1,146 @@
+.farm-scene {
+  position: relative;
+  min-height: 300px;
+  overflow: hidden;
+  image-rendering: pixelated;
+}
+
+.farm-scene__sky {
+  position: absolute;
+  inset: 0 0 36%;
+  background: linear-gradient(#8bd1dc, #f6d18b);
+}
+
+.farm-scene--shortBreak .farm-scene__sky,
+.farm-scene--longBreak .farm-scene__sky {
+  background: linear-gradient(#9ee5e0, #ffe2a5);
+}
+
+.farm-scene__sun {
+  position: absolute;
+  top: 34px;
+  right: 12%;
+  width: 76px;
+  height: 76px;
+  background: #ffec88;
+  border: 6px solid #f2b650;
+  border-radius: 50%;
+  box-shadow: 0 0 34px rgb(255 231 119 / 70%);
+}
+
+.farm-scene__particle {
+  position: absolute;
+  top: 110%;
+  background: rgb(255 248 201 / 82%);
+  border-radius: 50%;
+  animation: particle-rise 7s linear infinite;
+}
+
+.farm-scene__ground {
+  position: absolute;
+  inset: 52% 0 0;
+  background:
+    linear-gradient(90deg, rgb(255 255 255 / 12%) 1px, transparent 1px) 0 0 / 32px 32px,
+    linear-gradient(rgb(255 255 255 / 10%) 1px, transparent 1px) 0 0 / 32px 32px,
+    #75a44a;
+  border-top: 8px solid #5e843b;
+}
+
+.farm-scene__fence {
+  position: absolute;
+  right: 8%;
+  bottom: 44%;
+  left: 8%;
+  height: 24px;
+  background:
+    repeating-linear-gradient(90deg, #c98b56 0 12px, transparent 12px 34px),
+    linear-gradient(#a9683c 0 6px, transparent 6px 14px, #a9683c 14px 20px, transparent 20px);
+}
+
+.farm-scene__tree {
+  position: absolute;
+  bottom: 34%;
+  width: 86px;
+  height: 128px;
+  background:
+    linear-gradient(#7c4d2b, #7c4d2b) 37px 58px / 18px 70px no-repeat,
+    radial-gradient(circle at 50% 34%, #497c3d 0 32px, transparent 33px),
+    radial-gradient(circle at 30% 52%, #5d963f 0 28px, transparent 29px),
+    radial-gradient(circle at 70% 56%, #3f6e35 0 30px, transparent 31px);
+}
+
+.farm-scene__tree--left {
+  left: 8%;
+}
+
+.farm-scene__tree--right {
+  right: 9%;
+  transform: scaleX(-1);
+}
+
+.farm-scene__field {
+  position: absolute;
+  right: 26%;
+  bottom: 30px;
+  display: grid;
+  grid-template-columns: repeat(8, 20px);
+  gap: 8px 12px;
+}
+
+.farm-scene__crop {
+  width: 20px;
+  height: 20px;
+  background:
+    linear-gradient(135deg, transparent 40%, #e8ca58 41% 60%, transparent 61%),
+    linear-gradient(45deg, transparent 40%, #6b9e3e 41% 60%, transparent 61%);
+}
+
+.farm-scene--running .farm-scene__crop {
+  animation: crop-sway 2.8s ease-in-out infinite;
+}
+
+.farm-scene--completed::after {
+  position: absolute;
+  inset: 0;
+  content: "";
+  background: radial-gradient(circle at 50% 55%, rgb(255 244 170 / 42%), transparent 42%);
+  animation: harvest-pulse 1.4s ease-out infinite;
+  pointer-events: none;
+}
+
+@keyframes particle-rise {
+  from {
+    transform: translateY(0);
+    opacity: 0;
+  }
+
+  20% {
+    opacity: 1;
+  }
+
+  to {
+    transform: translateY(-460px);
+    opacity: 0;
+  }
+}
+
+@keyframes crop-sway {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-2px);
+  }
+}
+
+@keyframes harvest-pulse {
+  from {
+    opacity: 0.8;
+  }
+
+  to {
+    opacity: 0;
+  }
+}
